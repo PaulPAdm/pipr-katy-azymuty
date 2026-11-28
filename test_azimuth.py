@@ -45,3 +45,15 @@ def test_comparison():
     assert Azimuth(10, 15) < Azimuth(350)
     assert Azimuth(350) > Azimuth(10, 15)
     assert Azimuth(90) == Azimuth(minutes=5400)
+
+
+def test_to_compass():
+    assert Azimuth(0).to_compass() == "N"
+    assert Azimuth(130).to_compass() == "SE"
+    assert Azimuth(270).to_compass() == "W"
+    assert Azimuth(350).to_compass() == "N"
+
+
+def test_to_compass_sector_boundary():
+    assert Azimuth(22, 29, 59).to_compass() == "N"
+    assert Azimuth(22, 30).to_compass() == "NE"
